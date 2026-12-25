@@ -10,10 +10,10 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('should render a DevExtreme widget', async () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.dx-widget')).toBeTruthy();
   });
 
   it('should start with an empty orders list and a read-only customer id', () => {
@@ -21,6 +21,6 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
     expect(app.orders).toEqual([]);
     expect(app.customer.CustomerID).toEqual(1);
-    expect(app.customerIdEditorOptions.readOnly).toBeTrue();
+    expect(app.customerIdEditorOptions.readOnly).toBe(true);
   });
 });

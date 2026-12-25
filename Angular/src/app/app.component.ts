@@ -1,21 +1,17 @@
-import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { DxButtonModule, DxButtonTypes } from 'devextreme-angular/ui/button';
-import { DxFormModule } from 'devextreme-angular/ui/form';
-import { DxDataGridComponent, DxDataGridModule } from 'devextreme-angular/ui/data-grid';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { DxButtonModule, DxFormModule, DxDataGridComponent, DxDataGridModule } from 'devextreme-angular';
+import type { DxButtonTypes } from 'devextreme-angular/ui/button';
 
 @Component({
     selector: 'app-root',
     imports: [DxButtonModule, DxFormModule, DxDataGridModule],
     templateUrl: './app.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  @ViewChild('editEmployee', { static: false })
-  formElement!: ElementRef<HTMLFormElement>;
+  readonly formElement = viewChild.required<ElementRef<HTMLFormElement>>('editEmployee');
 
-  @ViewChild(DxDataGridComponent, { static: false })
-  grid!: DxDataGridComponent;
+  readonly grid = viewChild.required<DxDataGridComponent>(DxDataGridComponent);
 
   customer = {
     CustomerID: 1,
@@ -28,22 +24,22 @@ export class AppComponent {
 
   orders: Record<string, unknown>[] = [];
 
-  payload = '';
+  readonly payload = signal('');
 
   onSubmit(e: Event): void {
     e.preventDefault();
-    const formElement = this.formElement.nativeElement;
+    const formElement = this.formElement().nativeElement;
     const lines = [...new FormData(formElement).entries()]
       .map(([name, value]) => `${name}=${value}`);
-    this.payload = `Submitted payload:\n${lines.join('\n')}`;
+    this.payload.set(`Submitted payload:\n${lines.join('\n')}`);
   }
 
   onButtonClick(e: DxButtonTypes.ClickEvent): void {
     if (!e.validationGroup?.validate().isValid) {
       return;
     }
-    const formElement = this.formElement.nativeElement;
-    const grid = this.grid.instance;
+    const formElement = this.formElement().nativeElement;
+    const grid = this.grid().instance;
     formElement.querySelectorAll('input.order-input').forEach((el) => el.remove());
     grid.getDataSource().load().then((items: Record<string, unknown>[]) => {
       items.forEach((item, itemIndex) => {
