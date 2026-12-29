@@ -2,26 +2,29 @@
   <h2>Edit Form:</h2>
   <form #editEmployee method="post" action="#" (submit)="onSubmit($event)">
     <dx-form [formData]="customer" validationGroup="customer">
-      <dxi-item
+      <dxi-form-item
         dataField="CustomerID"
         editorType="dxNumberBox"
         [editorOptions]="customerIdEditorOptions"
-      ></dxi-item>
-      <dxi-item dataField="FirstName">
-        <dxi-validation-rule type="required"></dxi-validation-rule>
-        <dxi-validation-rule
+      ></dxi-form-item>
+      <dxi-form-item dataField="FirstName">
+        <dxi-form-validation-rule type="required"></dxi-form-validation-rule>
+        <dxi-form-validation-rule
           type="stringLength"
           [max]="10"
-        ></dxi-validation-rule>
-      </dxi-item>
-      <dxi-item dataField="LastName">
-        <dxi-validation-rule type="required"></dxi-validation-rule>
-        <dxi-validation-rule
+        ></dxi-form-validation-rule>
+      </dxi-form-item>
+      <dxi-form-item dataField="LastName">
+        <dxi-form-validation-rule type="required"></dxi-form-validation-rule>
+        <dxi-form-validation-rule
           type="stringLength"
           [max]="10"
-        ></dxi-validation-rule>
-      </dxi-item>
-      <dxi-item dataField="HireDate" editorType="dxDateBox"></dxi-item>
+        ></dxi-form-validation-rule>
+      </dxi-form-item>
+      <dxi-form-item
+        dataField="HireDate"
+        editorType="dxDateBox"
+      ></dxi-form-item>
     </dx-form>
     <dx-data-grid
       id="grid"
@@ -31,21 +34,26 @@
       dateSerializationFormat="MM-dd-yyyy"
       [remoteOperations]="false"
     >
-      <dxo-editing
+      <dxo-data-grid-editing
         [allowUpdating]="true"
         [allowAdding]="true"
         [allowDeleting]="true"
-      ></dxo-editing>
-      <dxo-paging [pageSize]="10"></dxo-paging>
-      <dxo-filter-row [visible]="true"></dxo-filter-row>
-      <dxo-header-filter [visible]="true"></dxo-header-filter>
-      <dxo-group-panel [visible]="true"></dxo-group-panel>
-      <dxo-grouping [autoExpandAll]="false"></dxo-grouping>
-      <dxi-column dataField="OrderID"></dxi-column>
-      <dxi-column dataField="OrderDate" dataType="date"></dxi-column>
-      <dxi-column dataField="CustomerName"></dxi-column>
-      <dxi-column dataField="ShipCountry"></dxi-column>
-      <dxi-column dataField="ShipCity"></dxi-column>
+      ></dxo-data-grid-editing>
+      <dxo-data-grid-paging [pageSize]="10"></dxo-data-grid-paging>
+      <dxo-data-grid-filter-row [visible]="true"></dxo-data-grid-filter-row>
+      <dxo-data-grid-header-filter
+        [visible]="true"
+      ></dxo-data-grid-header-filter>
+      <dxo-data-grid-group-panel [visible]="true"></dxo-data-grid-group-panel>
+      <dxo-data-grid-grouping [autoExpandAll]="false"></dxo-data-grid-grouping>
+      <dxi-data-grid-column dataField="OrderID"></dxi-data-grid-column>
+      <dxi-data-grid-column
+        dataField="OrderDate"
+        dataType="date"
+      ></dxi-data-grid-column>
+      <dxi-data-grid-column dataField="CustomerName"></dxi-data-grid-column>
+      <dxi-data-grid-column dataField="ShipCountry"></dxi-data-grid-column>
+      <dxi-data-grid-column dataField="ShipCity"></dxi-data-grid-column>
     </dx-data-grid>
     <dx-button
       text="Validate and Submit"
